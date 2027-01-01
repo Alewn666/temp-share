@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>临时分享 · 下载</title>
+<style>
+  :root{
+    --bg:#f2f5fa; --card:#ffffff; --text:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --primary:#2563eb; --primary-h:#1d4ed8; --soft:#eef4ff;
+    --danger:#dc2626; --ok:#16a34a;
+    --glow1:rgba(37,99,235,.10); --glow2:rgba(34,211,238,.10);
+    --shadow:0 10px 30px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220; --card:#111a2e; --text:#e6edf7; --muted:#93a1b8;
+      --border:#233150; --primary:#4f8cff; --primary-h:#6ba0ff; --soft:#16233d;
+      --danger:#ef4444; --ok:#4ade80;
+      --glow1:rgba(79,140,255,.14); --glow2:rgba(34,211,238,.08);
+      --shadow:0 12px 34px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(620px 300px at 12% -6%, var(--glow1), transparent 70%),
+      radial-gradient(520px 260px at 100% 0%, var(--glow2), transparent 70%);
+  }
+  .wrap{max-width:620px; margin:0 auto; padding:34px 18px 44px; position:relative; z-index:1}
+  header{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+  .logo{
+    width:42px; height:42px; border-radius:13px; flex:none;
+    background:linear-gradient(135deg, #2563eb, #22d3ee);
+    display:grid; place-items:center; color:#fff;
+    box-shadow:0 8px 20px rgba(37,99,235,.30);
+  }
+  h1{font-size:20px; margin:0; font-weight:700; letter-spacing:.4px}
+  .sub{color:var(--muted); font-size:13px; margin:1px 0 0}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:22px; box-shadow:var(--shadow);
+  }
+  .lab{font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600}
+  input[type=password]{
+    width:100%; border:1px solid var(--border); background:var(--bg); color:var(--text);
+    border-radius:10px; padding:11px 12px; font-size:14.5px; font-family:inherit;
+    outline:none; transition:.15s;
+  }
+  input[type=password]:focus{border-color:var(--primary); box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+  .btn{
+    appearance:none; border:0; border-radius:12px; padding:12px 18px; font-size:15px; font-weight:600;
+    cursor:pointer; transition:.15s; font-family:inherit; display:inline-flex; align-items:center;
+    justify-content:center; gap:6px; text-decoration:none;
+  }
+  .btn.primary{background:var(--primary); color:#fff; width:100%; box-shadow:0 8px 18px rgba(37,99,235,.22)}
+  .btn.primary:hover{background:var(--primary-h)}
+  .btn.ghost{background:transparent; border:1px solid var(--border); color:var(--text)}
+  .btn.ghost:hover{border-color:var(--primary); color:var(--primary)}
+  .btn.sm{padding:8px 12px; font-size:13px; border-radius:10px; width:auto}
+  .err{
+    margin-top:14px; font-size:13.5px; color:var(--danger); background:rgba(220,38,38,.08);
+    border:1px solid rgba(220,38,38,.22); border-radius:10px; padding:10px 12px;
+  }
+  .filecard .ico{
+    width:52px; height:52px; margin:4px auto 10px; border-radius:14px; background:var(--soft);
+    color:var(--primary); display:grid; place-items:center;
+  }
+  .filecard .fname{font-size:16.5px; font-weight:700; word-break:break-all; text-align:center}
+  .filecard .fmeta{text-align:center; font-size:13px; color:var(--muted); margin:6px 0 18px}
+  .kv{display:flex; justify-content:space-between; gap:12px; font-size:13.5px; padding:9px 0; border-top:1px dashed var(--border)}
+  .kv span:first-child{color:var(--muted)}
+  .kv span:last-child{font-weight:600; text-align:right}
+  .center{text-align:center}
+  .big-ico{width:46px; height:46px; margin:6px auto 12px; border-radius:50%; display:grid; place-items:center; background:var(--bg); color:var(--muted)}
+  .big-ico.ok{width:56px; height:56px; background:rgba(22,163,74,.12); color:var(--ok)}
+  .center p{font-size:14px; margin:0 0 14px; color:var(--muted)}
+  .center p.strong{color:var(--text); font-weight:600; font-size:15px}
+  footer{text-align:center; font-size:12px; color:var(--muted); margin-top:22px; opacity:.85}
+  .hidden{display:none !important}
+  @media (max-width:480px){
+    .wrap{padding:26px 14px 36px}
+    .card{padding:18px; border-radius:16px}
+    h1{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+    </div>
+    <div>
+      <h1>临时分享</h1>
+      <p class="sub">传个文件，得个链接；到期自动销毁，用完即焚。</p>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer>自托管 · 文件到期自动销毁 · 用完即焚</footer>
+</div>
+
+<script>
+window.BASE = "__BASE__";
+(function () {
+  "use strict";
+  var BASE = window.BASE || "";
+  var API = BASE + "/api";
+  var app = document.getElementById("app");
+
+  var ICO = {
+    file: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+    lock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    warn: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+    check: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtSize(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + " MB";
+    return (n / 1073741824).toFixed(2) + " GB";
+  }
+  function fmtLeft(sec) {
+    if (sec <= 0) return "已过期";
+    if (sec < 60) return sec + " 秒";
+    if (sec < 3600) return Math.floor(sec / 60) + " 分钟";
+    if (sec < 86400) {
+      var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+      return h + " 小时" + (m ? " " + m + " 分钟" : "");
+    }
+    return Math.floor(sec / 86400) + " 天";
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts * 1000);
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  // ============ 首页：仅说明 ============
+  function landingPage() {
+    document.title = "临时分享 · 下载";
+    app.innerHTML =
+      '<div class="card center">' +
+        '<div class="big-ico" style="width:56px;height:56px;color:var(--primary);background:var(--soft)">' + ICO.file + '</div>' +
+        '<p class="strong">请打开分享链接下载</p>' +
+        '<p>直接打开对方发来的链接（形如 <span style="font-family:ui-monospace,Menlo,Consolas,monospace">…/share/s/xxxxxxxxxx</span>），如有密码输入后点「下载文件」即可。</p>' +
+        '<p style="margin-bottom:0;font-size:12.5px">文件到期或用完自动销毁，请及时保存。</p>' +
+      '</div>';
+  }
+
+  // ============ 查看页（只读 + 下载） ============
+  function viewPage(id) {
+    var pwd = "";
+    var polling = false;
+    var pollTimer = null;
+
+    function flagKey() { return "ts_dl_flag_" + id; }
+    function getFlag() {
+      try { var v = sessionStorage.getItem(flagKey()); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+    }
+    function setFlag(v) {
+      try { sessionStorage.setItem(flagKey(), JSON.stringify(v)); } catch (e) {}
+    }
+    function clearFlag() {
+      try { sessionStorage.removeItem(flagKey()); } catch (e) {}
+    }
+
+    function renderError(msg, gone) {
+      polling = false;
+      document.title = "临时分享 · 下载";
+      app.innerHTML =
+        '<div class="card center">' +
+          '<div class="big-ico">' + ICO.warn + '</div>' +
+          '<p class="strong">' + (gone ? "链接已失效" : "打不开") + '</p>' +
+          '<p>' + esc(msg || "文件不存在或已被清理") + '</p>' +
+          '<a class="btn ghost sm" href="' + esc(BASE + "/") + '">返回首页</a>' +
+        '</div>';
+    }
+
+    function renderPwd(wrong) {
+      polling = false;
+      document.title = "临时分享 · 下载";
+      app.innerHTML =
+        '<div class="card">' +
+          '<div class="filecard"><div class="ico">' + ICO.lock + '</div>' +
+          '<div class="fname">这个文件受密码保护</div>' +
+          '<div class="fmeta">输入分享者告诉你的密码才能查看和下载</div></div>' +
+          '<div class="lab">访问密码</div>' +
+          '<input type="password" id="pwdIn2" placeholder="输入密码" maxlength="64" autocomplete="off">' +
+          (wrong ? '<div class="err">密码不对，再试一次</div>' : '') +
+          '<div style="margin-top:14px"><button class="btn primary" id="btnPwd">验证</button></div>' +
+        '</div>';
+      var inp = document.getElementById("pwdIn2");
+      inp.focus();
+      function go() {
+        var v = inp.value.trim();
+        if (!v) return;
+        pwd = v;
+        load();
+      }
+      document.getElementById("btnPwd").onclick = go;
+      inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
+    }
+
+    // 下载成功结果页
+    function renderSuccess(o) {
+      document.title = "下载成功 · 临时分享";
+      var msg;
+      if (o.gone) {
+        msg = "文件已下载完成，链接已按「用完即焚」自动销毁，无法再次访问。";
+      } else if (o.remaining === null || o.remaining === undefined) {
+        msg = "文件已下载完成，本链接不限下载次数，还可继续下载。";
+      } else {
+        msg = "文件已下载完成，本链接还可下载 " + o.remaining + " 次。";
+      }
+      var rows =
+        '<div class="kv"><span>文件</span><span>' + esc(o.name || "文件") + '</span></div>' +
+        '<div class="kv"><span>状态</span><span>' + (o.gone ? "已下载并销毁" : "下载成功") + '</span></div>';
+      var gate =
+        o.gone
+          ? '<div style="margin-top:18px"><a class="btn primary" href="' + esc(BASE + "/") + '">返回首页</a></div>'
+          : '<div style="margin-top:18px"><button class="btn primary" id="btnBackFile">继续查看文件</button></div>';
+      app.innerHTML =
+        '<div class="card center">' +
+          '<div class="big-ico ok">' + ICO.check + '</div>' +
+          '<p class="strong" style="font-size:18px">下载成功</p>' +
+          '<p>' + esc(msg) + '</p>' +
+        '</div>' +
+        '<div class="card" style="margin-top:14px">' + rows + '</div>' + gate;
+      if (!o.gone) {
+        document.getElementById("btnBackFile").onclick = function () { load(); };
+      }
+    }
+
+    function fetchInfo() {
+      var qs = pwd ? "?pwd=" + encodeURIComponent(pwd) : "";
+      return fetch(API + "/info/" + encodeURIComponent(id) + qs, { cache: "no-store" })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            return { status: r.status, ok: r.ok, j: j };
+          });
+        });
+    }
+
+    function renderFile(d) {
+      document.title = "临时分享 · 下载";
+      var now = Math.floor(Date.now() / 1000);
+      var left = d.expires_at - now;
+      var dlBtnText = "下载文件";
+      var remainTxt;
+      if (d.remaining === null || d.remaining === undefined) {
+        remainTxt = "不限";
+      } else {
+        remainTxt = d.remaining + " 次";
+        if (d.remaining === 1) dlBtnText = "下载并销毁文件";
+      }
+      app.innerHTML =
+        '<div class="card">' +
+          '<div class="filecard">' +
+            '<div class="ico">' + ICO.file + '</div>' +
+            '<div class="fname" id="vfName"></div>' +
+            '<div class="fmeta">' + fmtSize(d.size) + '</div>' +
+          '</div>' +
+          '<div class="kv"><span>剩余时间</span><span>' + esc(fmtLeft(left)) + '</span></div>' +
+          '<div class="kv"><span>剩余下载次数</span><span>' + esc(remainTxt) + '</span></div>' +
+          '<div class="kv"><span>上传时间</span><span>' + esc(fmtTime(d.created_at)) + '</span></div>' +
+          '<div style="margin-top:18px"><button class="btn primary" id="btnDl">' + esc(dlBtnText) + '</button></div>' +
+          '<div class="small center" id="dlHint" style="font-size:12.5px;margin:10px 0 0;color:var(--muted)"></div>' +
+        '</div>';
+      document.getElementById("vfName").textContent = d.name;
+      var dlUrl = BASE + "/d/" + encodeURIComponent(d.id) + (pwd ? "?pwd=" + encodeURIComponent(pwd) : "");
+      document.getElementById("btnDl").onclick = function () {
+        var btn = this;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "正在下载…";
+        var hint = document.getElementById("dlHint");
+        if (hint) hint.textContent = "下载已开始，正在确认…";
+        var flag = { base: d.downloads || 0, name: d.name };
+        setFlag(flag);
+        polling = true;
+        pollSuccess(flag, Date.now());
+        window.location.href = dlUrl;
+      };
+    }
+
+    // 点击下载后轮询服务端：次数增加或一次性文件被销毁 → 显示下载成功页
+    function pollSuccess(flag, startedAt) {
+      if (!polling) return;
+      fetchInfo().then(function (res) {
+        if (!polling) return;
+        if (res.ok) {
+          if ((res.j.downloads || 0) > (flag.base || 0)) {
+            polling = false;
+            clearFlag();
+            renderSuccess({ name: res.j.name || flag.name, gone: false, remaining: res.j.remaining });
+            return;
+          }
+        } else if (res.status === 404 || res.status === 410) {
+          polling = false;
+          clearFlag();
+          renderSuccess({ name: flag.name, gone: true, remaining: 0 });
+          return;
+        } else if (res.status === 401 || res.status === 403) {
+          polling = false;
+          return;
+        }
+        if (Date.now() - startedAt > 25000) {
+          polling = false;
+          var btn = document.getElementById("btnDl");
+          if (btn) { btn.disabled = false; btn.textContent = "重新下载"; }
+          var hint = document.getElementById("dlHint");
+          if (hint) hint.textContent = "还没检测到下载开始，如果文件没有保存下来，请再点一次。";
+          return;
+        }
+        pollTimer = setTimeout(function () { pollSuccess(flag, startedAt); }, 700);
+      }).catch(function () {
+        if (!polling) return;
+        if (Date.now() - startedAt > 25000) {
+          polling = false;
+          var btn = document.getElementById("btnDl");
+          if (btn) { btn.disabled = false; btn.textContent = "重新下载"; }
+          return;
+        }
+        pollTimer = setTimeout(function () { pollSuccess(flag, startedAt); }, 1000);
+      });
+    }
+
+    function load() {
+      polling = false;
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+      var flag = getFlag();
+      fetchInfo()
+        .then(function (res) {
+          if (res.ok) {
+            if (flag && (res.j.downloads || 0) > (flag.base || 0)) {
+              clearFlag();
+              renderSuccess({ name: res.j.name || flag.name, gone: false, remaining: res.j.remaining });
+              return;
+            }
+            if (flag) clearFlag();
+            renderFile(res.j);
+            return;
+          }
+          if (res.status === 401) { renderPwd(false); return; }
+          if (res.status === 403) { renderPwd(true); return; }
+          if (flag && (res.status === 404 || res.status === 410)) {
+            clearFlag();
+            renderSuccess({ name: flag.name, gone: true, remaining: 0 });
+            return;
+          }
+          if (flag) clearFlag();
+          renderError(res.j.error || "文件不存在或已被清理", res.status === 410);
+        })
+        .catch(function () { renderError("网络异常，请稍后再试"); });
+    }
+    load();
+  }
+
+  var m = location.pathname.match(/\/s\/([A-Za-z0-9]+)\/?$/);
+  if (m) viewPage(m[1]); else landingPage();
+})();
+</script>
+</body>
+</html>

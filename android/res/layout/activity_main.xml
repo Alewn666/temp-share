@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F2F5FA"
+    android:fitsSystemWindows="true">
+
+    <!-- 顶部标题 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="4dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_launcher"
+            android:contentDescription="@string/app_name" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="临时分享"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="上传 · 管理 · 阅后即焚"
+                android:textSize="12sp"
+                android:textColor="#64748B" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 标签栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp">
+
+        <TextView
+            android:id="@+id/tabUpload"
+            style="@style/Tab"
+            android:text="上传" />
+
+        <TextView
+            android:id="@+id/tabManage"
+            style="@style/Tab"
+            android:text="管理" />
+
+        <TextView
+            android:id="@+id/tabSettings"
+            style="@style/Tab"
+            android:text="设置" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ========== 上传页 ========== -->
+        <ScrollView
+            android:id="@+id/pageUpload"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    style="@style/Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/btnPick"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/soft_bg"
+                        android:gravity="center"
+                        android:paddingTop="18dp"
+                        android:paddingBottom="18dp"
+                        android:text="＋ 选择要分享的文件"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#2563EB" />
+
+                    <TextView
+                        android:id="@+id/fileInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textSize="13.5sp"
+                        android:textColor="#334155"
+                        android:visibility="gone" />
+
+                    <TextView
+                        style="@style/Lab"
+                        android:layout_marginTop="16dp"
+                        android:text="有效期限" />
+
+                    <LinearLayout
+                        android:id="@+id/segExp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal" />
+
+                    <TextView
+                        style="@style/Lab"
+                        android:layout_marginTop="14dp"
+                        android:text="可下载次数" />
+
+                    <LinearLayout
+                        android:id="@+id/segDl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal" />
+
+                    <TextView
+                        style="@style/Lab"
+                        android:layout_marginTop="14dp"
+                        android:text="访问密码（选填）" />
+
+                    <EditText
+                        android:id="@+id/etPwd"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edit_bg"
+                        android:padding="12dp"
+                        android:hint="留空则凭链接直接下载"
+                        android:inputType="textPassword"
+                        android:maxLength="64"
+                        android:maxLines="1"
+                        android:textSize="14sp"
+                        android:textColorHint="#94A3B8" />
+
+                    <ProgressBar
+                        android:id="@+id/prog"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:max="100"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/progTxt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="12sp"
+                        android:textColor="#64748B"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btnUpload"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/btn_primary"
+                        android:stateListAnimator="@null"
+                        android:text="上传并生成链接"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/resultCard"
+                    style="@style/Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="上传成功"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#16A34A" />
+
+                    <TextView
+                        android:id="@+id/resName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="13sp"
+                        android:textColor="#64748B" />
+
+                    <TextView
+                        style="@style/Lab"
+                        android:layout_marginTop="12dp"
+                        android:text="分享链接" />
+
+                    <TextView
+                        android:id="@+id/resLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edit_bg"
+                        android:padding="12dp"
+                        android:textSize="13sp"
+                        android:textColor="#0F172A"
+                        android:textIsSelectable="true" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnCopy"
+                            style="@style/BtnGhost"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:text="复制链接" />
+
+                        <Button
+                            android:id="@+id/btnShare"
+                            style="@style/BtnGhost"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="分享" />
+
+                        <Button
+                            android:id="@+id/btnOpen"
+                            style="@style/BtnGhost"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="打开" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ========== 管理页 ========== -->
+        <ScrollView
+            android:id="@+id/pageManage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/mSummary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="共 0 个文件"
+                        android:textSize="13sp"
+                        android:textColor="#64748B" />
+
+                    <Button
+                        android:id="@+id/btnRefresh"
+                        style="@style/BtnGhost"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="刷新" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:text="加载中…"
+                    android:textSize="14sp"
+                    android:textColor="#64748B" />
+
+                <LinearLayout
+                    android:id="@+id/mList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ========== 设置页 ========== -->
+        <ScrollView
+            android:id="@+id/pageSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    style="@style/Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Lab"
+                        android:text="服务器地址" />
+
+                    <EditText
+                        android:id="@+id/edServer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edit_bg"
+                        android:padding="12dp"
+                        android:textSize="14sp"
+                        android:inputType="textUri"
+                        android:maxLines="1" />
+
+                    <TextView
+                        style="@style/Lab"
+                        android:layout_marginTop="14dp"
+                        android:text="上传令牌" />
+
+                    <EditText
+                        android:id="@+id/edToken"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edit_bg"
+                        android:padding="12dp"
+                        android:textSize="14sp"
+                        android:inputType="textVisiblePassword"
+                        android:maxLines="1" />
+
+                    <Button
+                        android:id="@+id/btnSave"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/btn_primary"
+                        android:stateListAnimator="@null"
+                        android:text="保存设置"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="令牌即服务端 UPLOAD_TOKEN；App 已内置默认值，通常无需修改。"
+                        android:textSize="12sp"
+                        android:textColor="#64748B" />
+
+                    <TextView
+                        android:id="@+id/tvVer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="临时分享 App 1.0"
+                        android:textSize="12sp"
+                        android:textColor="#94A3B8" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>
